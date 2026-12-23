@@ -1,0 +1,18 @@
+name: Send RB2B test contacts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post 5 test contacts to the Clay webhook
+        run: |
+          URL='https://api.clay.com/v3/sources/webhook/pull-in-data-from-a-webhook-6f2822b6-08f6-4538-b636-5c9db0476ef0'
+          NOW=$(date -u +'%Y-%m-%d %H:%M:%S +0000')
+          curl -s -w ' HTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"First Name":"Maya","Last Name":"Brennan","Title":"VP of Marketing","Company Name":"Northwind Digital","Industry":"Marketing and Advertising","Website":"https://northwinddigital.example","Employee Count":"51-200","Estimate Revenue":"$18M rev","Captured URL":"https://northwinddigital.example/pricing","Business Email":"maya.brennan@northwinddigital.example","Linked In URL":"https://www.linkedin.com/in/mayabrennan","City":"Denver","State":"Colorado","Zipcode":"80202","Referrer":"https://google.com","Tags":"Hot Page","Seen At":"'"$NOW"'"}'
+          curl -s -w ' HTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"First Name":"Daniel","Last Name":"Okafor","Title":"Head of Revenue Operations","Company Name":"Brightpath Software","Industry":"Software Development","Website":"https://brightpathsoftware.example","Employee Count":"201-500","Estimate Revenue":"$62M rev","Captured URL":"https://brightpathsoftware.example/pricing","Business Email":"daniel.okafor@brightpathsoftware.example","Linked In URL":"https://www.linkedin.com/in/danielokafor-revops","City":"Austin","State":"Texas","Zipcode":"73301","Referrer":"https://google.com","Tags":"Hot Page","Seen At":"'"$NOW"'"}'
+          curl -s -w ' HTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"First Name":"Priya","Last Name":"Raman","Title":"Director of Demand Generation","Company Name":"Lumen IT Services","Industry":"IT Services and IT Consulting","Website":"https://lumenit.example","Employee Count":"51-200","Estimate Revenue":"$24M rev","Captured URL":"https://lumenit.example/solutions","Business Email":"priya.raman@lumenit.example","Linked In URL":"https://www.linkedin.com/in/priyaraman-demandgen","City":"Chicago","State":"Illinois","Zipcode":"60601","Referrer":"https://google.com","Tags":"Hot Page","Seen At":"'"$NOW"'"}'
+          curl -s -w ' HTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"First Name":"Thomas","Last Name":"Eriksen","Title":"Chief Marketing Officer","Company Name":"Harbor Growth Partners","Industry":"Business Consulting and Services","Website":"https://harborgrowth.example","Employee Count":"201-500","Estimate Revenue":"$40M rev","Captured URL":"https://harborgrowth.example/pricing","Business Email":"thomas.eriksen@harborgrowth.example","Linked In URL":"https://www.linkedin.com/in/thomaseriksen-cmo","City":"Seattle","State":"Washington","Zipcode":"98101","Referrer":"https://google.com","Tags":"Hot Page","Seen At":"'"$NOW"'"}'
+          curl -s -w ' HTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"First Name":"Sofia","Last Name":"Marchetti","Title":"VP of Sales","Company Name":"Orbit Technology Group","Industry":"Technology, Information and Internet","Website":"https://orbittech.example","Employee Count":"51-200","Estimate Revenue":"$31M rev","Captured URL":"https://orbittech.example/blog","Business Email":"sofia.marchetti@orbittech.example","Linked In URL":"https://www.linkedin.com/in/sofiamarchetti-vpsales","City":"Boston","State":"Massachusetts","Zipcode":"02108","Referrer":"https://google.com","Tags":"Hot Page","Seen At":"'"$NOW"'"}'
